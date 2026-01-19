@@ -7,7 +7,7 @@ C++ 코드를 수정할 필요 없이 `DataAsset`과 `Blueprint` 설정만으로
 
 ## 1. 개요 (Overview)
 모든 몬스터는 `ABaseMonster` 클래스를 상속받습니다.
-* **스펙 정의**: `MonsterDataAsset`을 사용하여 체력, 속도, 감지 범위, 모델 등을 설정합니다.
+* **스펙 정의**: `MonsterDataAsset`을 사용하여 속도, 감지 범위, 모델 등을 설정합니다.
 * **로직 처리**: `FSM`(상태 머신), `Sensing`(감각), `Status`(수치) 컴포넌트가 자동으로 AI를 제어합니다.
 
 ---
