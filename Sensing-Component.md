@@ -40,11 +40,11 @@
 
 ## 3. 청각 감지 로직 (Auditory Logic)
 
-`ReportSound(FVector SoundLocation, float VolumeMultiplier)` 함수를 통해 소리를 듣습니다.
+`ReportSound(FVector SoundLocation, float Loudness, float MaxRange,
+	AActor* Instigator)` 함수를 통해 소리를 듣습니다.
 
-1.  **청력 범위 계산**: `BaseHearingRange`에 소리의 크기(`VolumeMultiplier`)를 곱해 최종 청력 범위를 결정합니다.
-2.  **거리 판별**: 소리 발생 위치가 계산된 범위 내에 있는지 확인합니다.
-3.  **정보 갱신**: 소리가 들렸다면 `bHeardSound` 플래그를 `true`로 설정하고, `LastHeardLocation`에 좌표를 저장합니다.
+1.  **소리 크기 계산**: `SoundLocation`과 몬스터의 위치를 통해 거리를 계산후, 거리 반비례로 실제 크기 결정합니다.
+2.  **정보 갱신**: 몬스터의 `HearingThreshold`값과 비교해서 역치 이상의 소리임이 판정되면, `bHeardSound` 플래그를 `true`로 설정하고, `LastHeardLocation`에 좌표를 저장합니다.
     * *이 정보는 `MonsterFSMComponent`의 `EarChase` 상태에서 사용됩니다.*
 
 ---
